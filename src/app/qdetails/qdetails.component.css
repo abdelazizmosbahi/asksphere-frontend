@@ -1,0 +1,341 @@
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f8f9fa;
+}
+
+.main-content {
+  margin-top: 20px;
+}
+
+.question-section {
+  background-color: #fff;
+  padding: 20px;
+  border: 1px solid #e5e5e5;
+  border-radius: 5px;
+}
+
+.question-section h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.question-meta {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.answer-section {
+  background-color: #fff;
+  padding: 20px;
+  border: 1px solid #e5e5e5;
+  border-radius: 5px;
+}
+
+.answer-meta {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+.code-block {
+  background-color: #f1f1f1;
+  padding: 10px;
+  border-radius: 5px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+}
+
+.border-success {
+  border-color: #28a745 !important;
+  border-width: 2px !important;
+}
+
+.border-danger {
+  border-color: #dc3545 !important;
+  border-width: 2px !important;
+}
+
+.vote-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-right: 15px;
+}
+
+.vote-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px;
+  transition: color 0.2s;
+}
+
+.vote-up {
+  color: #28a745;
+}
+
+.vote-up:hover {
+  color: #218838;
+}
+
+.vote-up.active {
+  color: #155724;
+}
+
+.vote-down {
+  color: #dc3545;
+}
+
+.vote-down:hover {
+  color: #c82333;
+}
+
+.vote-down.active {
+  color: #a71d2a;
+}
+
+.vote-count {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  margin: 5px 0;
+}
+
+.answer {
+  transition: opacity 0.5s ease;
+}
+
+/* Avatar Styling to Match HomeComponent */
+.avatar {
+  width: 20px;
+  height: 20px;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:hover {
+  opacity: 0.8;
+}
+
+/* Right Fixed Sidebars (Related Questions and Community) */
+.sidebar-fixed-right {
+  position: sticky;
+  top: 70px; /* Adjust based on navbar height */
+  background-color: #fff;
+  padding: 20px;
+  border: 1px solid #e5e5e5;
+  border-radius: 5px;
+}
+
+.related-questions-sidebar {
+  max-height: 50vh; /* Limit height to half viewport */
+  overflow-y: auto; /* Scroll if content exceeds height */
+}
+
+.community-sidebar {
+  top: calc(70px + 50vh + 20px); /* Position below related questions with margin */
+  max-height: 20vh; /* Smaller height for community */
+  overflow-y: auto;
+}
+
+.related-question a {
+  font-size: 0.9rem;
+}
+
+.related-question p {
+  font-size: 0.8rem;
+}
+
+/* Main content adjustments */
+.main-content {
+  margin-left: 0;
+  transition: margin-left 0.3s ease;
+  width: 100%;
+}
+
+.main-content.expanded {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+  .main-content.expanded {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+  }
+  
+  .sidebar-fixed-right {
+    position: static;
+    max-height: none; /* Remove height limit on mobile */
+    margin-top: 20px;
+  }
+  
+  .community-sidebar {
+    top: auto; /* Reset positioning on mobile */
+  }
+}
+
+/* Add to home.component.css */
+body.dark-mode .question-item:hover {
+  background-color: #2d2d2d;
+}
+
+body.dark-mode .stats {
+  color: #e0e0e0;
+}
+
+body.dark-mode .text-primary {
+  color: #4dabf7 !important;
+}
+
+/* Updated Dark Mode Styles for Question Details */
+:host-context(body.dark-mode) {
+  /* Background for the entire page */
+  body {
+    background-color: #1a1a1a;
+  }
+
+  /* Question Section */
+  .question-section {
+    background-color: #252525;
+    border: 1px solid #444;
+    border-radius: 5px;
+  }
+
+  .question-section h1 {
+    color: #e0e0e0;
+  }
+
+  .question-meta {
+    color: #a0a0a0;
+  }
+
+  /* Answer Section */
+  .answer-section {
+    background-color: #252525;
+    border: 1px solid #444;
+    border-radius: 5px;
+  }
+
+  .answer-section h3 {
+    color: #e0e0e0;
+  }
+
+  .answer-meta {
+    color: #a0a0a0;
+  }
+
+  /* Textarea for Answer Input */
+  .form-control {
+    background-color: #333;
+    color: #e0e0e0;
+    border: 1px solid #555;
+  }
+
+  .form-control::placeholder {
+    color: #888;
+  }
+
+  /* Answer Content */
+  .answer p {
+    color: #e0e0e0;
+  }
+
+  /* Right Sidebar (Related Questions and Community) */
+  .sidebar-fixed-right {
+    background-color: #252525;
+    border: 1px solid #444;
+  }
+
+  .sidebar-fixed-right h6 {
+    color: #e0e0e0;
+  }
+
+  .related-question p {
+    color: #a0a0a0;
+  }
+
+  /* Community Badge */
+  .badge.bg-light {
+    background-color: #333 !important;
+    color: #e0e0e0 !important;
+  }
+
+  /* Modal Dialogs */
+  .modal-content {
+    background-color: #252525;
+    color: #e0e0e0;
+    border: 1px solid #444;
+  }
+
+  .modal-header {
+    border-bottom: 1px solid #444;
+  }
+
+  .modal-footer {
+    border-top: 1px solid #444;
+  }
+
+  .modal-title {
+    color: #e0e0e0;
+  }
+
+  .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+  }
+
+  /* Text Colors for Modal Body */
+  .modal-body p {
+    color: #e0e0e0;
+  }
+
+  .modal-body .text-muted {
+    color: #a0a0a0 !important;
+  }
+
+  /* Vote Count */
+  .vote-count {
+    color: #e0e0e0;
+  }
+
+  /* Feedback Message in Dark Mode */
+  .feedback-message {
+    background-color: #4a1e1e;
+    border: 1px solid #dc3545;
+    color: #e0e0e0;
+  }
+
+  /* General Text Colors */
+  p, span, small {
+    color: #e0e0e0;
+  }
+
+  .text-muted {
+    color: #a0a0a0 !important;
+  }
+
+  /* Code Block in Dark Mode */
+  .code-block {
+    background-color: #2d2d2d;
+    color: #e0e0e0;
+  }
+}
+
+/* Custom Toastr styling for dark mode */
+:host-context(body.dark-mode) .ngx-toastr {
+  background-color: #1e1e1e !important;
+  color: #e0e0e0 !important;
+  border: 2px solid #dc3545 !important;
+}
+
+/* Feedback message styling */
+.feedback-message {
+  font-size: 0.9rem;
+  padding: 0.5rem;
+  border-radius: 3px;
+  background-color: #f8d7da;
+  border: 1px solid #dc3545;
+}

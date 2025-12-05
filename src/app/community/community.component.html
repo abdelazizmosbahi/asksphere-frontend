@@ -1,0 +1,123 @@
+<app-chatbot-bubble></app-chatbot-bubble>
+  <app-notification-popup></app-notification-popup>
+
+<div class="container-fluid p-0">
+  <div class="fixed-ask-button">
+    <button class="btn btn-primary" (click)="navigateToAskQuestion()" *ngIf="isMember">
+      <i class="bi bi-plus-circle me-1"></i> Ask Question
+    </button>
+  </div>
+  <app-navbar (sidebarToggled)="onSidebarToggled($event)"></app-navbar>
+  <div class="d-flex">
+    <app-sidebar [sidebarCollapsed]="sidebarCollapsed"></app-sidebar>
+    <div class="flex-grow-1 main-content" [ngClass]="{'expanded': !sidebarCollapsed}">
+      <div class="bg-light text-center py-5">
+        <h1 class="fw-bold" style="color: #1e3a8a;">{{ communityName }} Q&A</h1>
+        <p class="text-muted mb-4">Ask, learn, share, and grow within the {{ communityName }} community.</p>
+      </div>
+      <div class="container py-4">
+        <div *ngIf="!isMember" class="text-center">
+          <h3>Join {{ communityName }} to View Q&A</h3>
+          <p class="text-muted mb-4">You need to be a member of this community to view its questions and answers.</p>
+          <button class="btn btn-primary" (click)="joinCommunity()">Join {{ communityName }}</button>
+        </div>
+        <div *ngIf="isMember">
+          <div class="row">
+            <div class="col-md-9">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5>{{ communityName }} Questions <span class="text-muted">({{ questions.length }} questions)</span></h5>
+                <div class="dropdown">
+                  <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                    Newest
+                  </button>
+                  <ul class="dropdown-menu">
+                    <li><a class="dropdown-item" href="#">Newest</a></li>
+                    <li><a class="dropdown-item" href="#">Oldest</a></li>
+                    <li><a class="dropdown-item" href="#">Most Voted</a></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="question-item border-bottom py-3" *ngFor="let question of questions" [routerLink]="['/question', question.id]" (click)="incrementViews(question.id)">
+                <div class="d-flex">
+                  <div class="stats me-3 text-center">
+                    <div class="mb-2">
+                      <div class="d-flex align-items-center">
+                        <button class="btn btn-sm btn-outline-success me-1" (click)="voteQuestion(question.id, 1); $event.stopPropagation()">
+                          <i class="bi bi-arrow-up"></i>
+                        </button>
+                        <span class="d-block mx-1">{{ question.votes }}</span>
+                        <button class="btn btn-sm btn-outline-danger ms-1" (click)="voteQuestion(question.id, -1); $event.stopPropagation()">
+                          <i class="bi bi-arrow-down"></i>
+                        </button>
+                      </div>
+                      <small class="text-muted">votes</small>
+                    </div>
+                    <div class="mb-2">
+                      <span class="d-block {{ question.answers > 0 ? 'text-success' : '' }}">{{ question.answers }}</span>
+                      <small class="text-muted">answers</small>
+                    </div>
+                    <div>
+                      <span class="d-block">{{ question.views }}</span>
+                      <small class="text-muted">views</small>
+                    </div>
+                  </div>
+                  <div class="flex-grow-1">
+                    <h6 class="mb-1 text-muted">{{ question.tags[0] }}</h6>
+                    <h6 class="mb-1">
+                      <a class="text-primary text-decoration-none">{{ question.title }}</a>
+                    </h6>
+                    <p class="text-muted mb-1">{{ question.description }}</p>
+                    <div class="d-flex justify-content-between">
+                      <div>
+                        <span class="badge bg-light text-dark me-1" *ngFor="let tag of question.tags.slice(1)">{{ tag }}</span>
+                      </div>
+                       <div class="text-muted small">
+                      <img [src]="question.avatar" alt="User Avatar" class="rounded-circle me-1 clickable" style="width: 20px; height: 20px;" (click)="showUserProfile(question.memberId); $event.stopPropagation()">
+                      {{ question.user }} • {{ question.time }}
+                    </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <h6 class="mb-3">Recommended Questions in {{ communityName }}</h6>
+              <div class="related-question mb-3" *ngFor="let related of relatedQuestions">
+                <a [routerLink]="['/question', related.id]" class="text-primary text-decoration-none">{{ related.title }}</a>
+                <p class="text-muted small mb-0">{{ related.time }} • by {{ related.user }}</p>
+              </div>
+            </div>
+
+                  <!-- User Profile Modal -->
+      <div class="modal fade" id="userProfileModal" tabindex="-1" aria-labelledby="userProfileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="userProfileModalLabel">User Profile</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+              <img [src]="selectedUser?.avatar || 'https://via.placeholder.com/50'" alt="User Avatar" class="rounded-circle mb-3" style="width: 50px; height: 50px;">
+              <h6>{{ selectedUser?.username || 'Unknown' }}</h6>
+              <p class="text-muted mb-1">Status: {{ selectedUser?.status || 'N/A' }}</p>
+              <p class="mb-1">Questions: {{ selectedUser?.questionsCount || 0 }}</p>
+              <p class="mb-1">Answers: {{ selectedUser?.answersCount || 0 }}</p>
+              <p class="mb-1">Reputation: {{ selectedUser?.reputation || 0 }}</p>
+              <p class="mb-1">Joined: {{ selectedUser?.dateJoined || 'N/A' }}</p>
+              <div class="mb-1" *ngIf="selectedUser?.badges && selectedUser.badges.length > 0">
+                <h6>Badges:</h6>
+                <span class="badge bg-primary me-1" *ngFor="let badge of selectedUser.badges">{{ badge }}</span>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

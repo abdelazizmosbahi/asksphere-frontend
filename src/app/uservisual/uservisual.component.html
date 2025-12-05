@@ -1,0 +1,139 @@
+<app-chatbot-bubble></app-chatbot-bubble>
+<app-notification-popup></app-notification-popup>
+
+<app-navbar (sidebarToggled)="onSidebarToggled($event)"></app-navbar>
+<div class="d-flex">
+  <app-sidebar [sidebarCollapsed]="sidebarCollapsed"></app-sidebar>
+  <div class="container py-4"><br>
+    <h2 class="text-center mb-4">Your Activity Dashboard</h2>
+
+    <!-- Loading State -->
+    <div *ngIf="loading" class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+      <p class="text-muted">Fetching your data...</p>
+    </div>
+
+    <!-- Charts -->
+    <div *ngIf="!loading" class="row">
+      <!-- Summary Cards -->
+      <div class="col-12 mb-4">
+        <div class="summary-cards">
+          <div class="summary-card questions">
+            <h3>Questions</h3>
+            <div class="count">{{summaryData.totalQuestions}}</div>
+            <div class="trend" [class.up]="summaryData.questionTrend > 0" [class.down]="summaryData.questionTrend < 0">
+              <i class="bi" [class.bi-arrow-up]="summaryData.questionTrend > 0" [class.bi-arrow-down]="summaryData.questionTrend < 0"></i>
+              {{summaryData.questionTrend}}% this month
+            </div>
+          </div>
+          <div class="summary-card answers">
+            <h3>Answers</h3>
+            <div class="count">{{summaryData.totalAnswers}}</div>
+            <div class="trend" [class.up]="summaryData.answerTrend > 0" [class.down]="summaryData.answerTrend < 0">
+              <i class="bi" [class.bi-arrow-up]="summaryData.answerTrend > 0" [class.bi-arrow-down]="summaryData.answerTrend < 0"></i>
+              {{summaryData.answerTrend}}% this month
+            </div>
+          </div>
+          <div class="summary-card votes">
+            <h3>Votes</h3>
+            <div class="count">{{summaryData.totalVotes}}</div>
+            <div class="trend" [class.up]="summaryData.voteTrend > 0" [class.down]="summaryData.voteTrend < 0">
+              <i class="bi" [class.bi-arrow-up]="summaryData.voteTrend > 0" [class.bi-arrow-down]="summaryData.voteTrend < 0"></i>
+              {{summaryData.voteTrend}}% this month
+            </div>
+          </div>
+          <div class="summary-card views">
+            <h3>Views</h3>
+            <div class="count">{{summaryData.totalViews}}</div>
+            <div class="trend" [class.up]="summaryData.viewTrend > 0" [class.down]="summaryData.viewTrend < 0">
+              <i class="bi" [class.bi-arrow-up]="summaryData.viewTrend > 0" [class.bi-arrow-down]="summaryData.viewTrend < 0"></i>
+              {{summaryData.viewTrend}}% this month
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bar Chart -->
+      <div class="col-md-6 mb-4">
+        <div class="chart-container">
+          <apx-chart
+            [series]="barChartOptions.series"
+            [chart]="barChartOptions.chart"
+            [xaxis]="barChartOptions.xaxis"
+            [title]="barChartOptions.title"
+            [colors]="barChartOptions.colors"
+            [dataLabels]="barChartOptions.dataLabels"
+            [legend]="barChartOptions.legend"
+          ></apx-chart>
+        </div>
+      </div>
+
+      <!-- Pie Chart -->
+      <div class="col-md-6 mb-4">
+        <div class="chart-container">
+          <apx-chart
+            [series]="pieChartOptions.series"
+            [chart]="pieChartOptions.chart"
+            [labels]="pieChartOptions.labels"
+            [title]="pieChartOptions.title"
+            [colors]="pieChartOptions.colors"
+            [dataLabels]="pieChartOptions.dataLabels"
+            [legend]="pieChartOptions.legend"
+          ></apx-chart>
+        </div>
+      </div>
+
+      <!-- Line Chart -->
+      <div class="col-md-6 mb-4">
+        <div class="chart-container">
+          <apx-chart
+            [series]="lineChartOptions.series"
+            [chart]="lineChartOptions.chart"
+            [xaxis]="lineChartOptions.xaxis"
+            [title]="lineChartOptions.title"
+            [colors]="lineChartOptions.colors"
+            [dataLabels]="lineChartOptions.dataLabels"
+          ></apx-chart>
+        </div>
+      </div>
+
+      <!-- Top Communities Table -->
+      <div class="col-md-6 mb-4">
+        <div class="chart-container">
+          <h3>Top Communities</h3>
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th>Community</th>
+                <th>Activity Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let community of topCommunities">
+                <td>{{community.name}}</td>
+                <td>{{community.score}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Question Performance Bar Chart -->
+      <div class="col-md-6 mb-4">
+        <div class="chart-container">
+          <apx-chart
+            [series]="questionPerformanceOptions.series"
+            [chart]="questionPerformanceOptions.chart"
+            [xaxis]="questionPerformanceOptions.xaxis"
+            [title]="questionPerformanceOptions.title"
+            [colors]="questionPerformanceOptions.colors"
+            [dataLabels]="questionPerformanceOptions.dataLabels"
+            [legend]="questionPerformanceOptions.legend"
+          ></apx-chart>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

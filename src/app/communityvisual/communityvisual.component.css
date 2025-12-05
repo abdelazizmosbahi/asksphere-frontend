@@ -1,0 +1,240 @@
+/* Existing styles minus heatmap */
+.container {
+    padding: 2rem;
+    background: #f8f9fa;
+    min-height: 100vh;
+}
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+}
+
+.summary-card h3 {
+    margin-top: 0;
+    color: #666;
+    font-size: 1rem;
+}
+
+.summary-card .count {
+    font-size: 2rem;
+    margin: 0.5rem 0;
+    font-weight: bold;
+}
+
+.summary-card.questions { border-left: 4px solid #4CAF50; }
+.summary-card.answers { border-left: 4px solid #2196F3; }
+.summary-card.users { border-left: 4px solid #FFC107; }
+.summary-card.banned { border-left: 4px solid #9C27B0; }
+
+.trend {
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+}
+.trend.up { color: #4CAF50; }
+.trend.down { color: #F44336; }
+
+.bi {
+    margin-right: 4px;
+}
+
+.bi-arrow-up {
+    color: #4CAF50;
+}
+
+.bi-arrow-down {
+    color: #F44336;
+}
+
+.chart-container {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.chart-container h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: #444;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-muted {
+    color: #6c757d;
+}
+
+.py-5 {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.mb-4 {
+    margin-bottom: 1.5rem;
+}
+
+/* New styles for Members List */
+.members-list .members-scroll {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 1rem;
+}
+
+.member-item {
+    display: flex;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    transition: background 0.2s;
+}
+
+.member-item:hover {
+    background: #f8f9fa;
+}
+
+.member-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 1rem;
+    border: 1px solid #ddd;
+}
+
+.member-info {
+    flex: 1;
+}
+
+.member-info h4 {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.member-info p {
+    margin: 0.2rem 0;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.pagination .btn {
+    margin: 0 0.5rem;
+}
+
+.page-info {
+    margin: 0 1rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Main content adjustments - same as community.component.css */
+.main-content {
+    margin-left: 0;
+    transition: margin-left 0.3s ease;
+    width: 100%;
+  }
+  
+  .main-content.expanded {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+  }
+  
+  /* Container adjustments */
+  .container {
+    padding-top: 70px; /* To account for fixed navbar */
+    min-height: calc(100vh - 70px);
+  }
+  
+  /* Ensure the content doesn't get hidden behind navbar */
+  .d-flex {
+    padding-top: 56px; /* Navbar height */
+  }
+
+  /* Add to home.component.css */
+body.dark-mode .question-item:hover {
+    background-color: #2d2d2d;
+  }
+  
+  body.dark-mode .stats {
+    color: #e0e0e0;
+  }
+  
+  body.dark-mode .text-primary {
+    color: #4dabf7 !important;
+  }
+
+  /* Update the member-item styles */
+.member-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  border-bottom: 1px solid #eee;
+  transition: background 0.2s;
+}
+
+.member-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 1rem;
+  border: 1px solid #ddd;
+}
+
+.member-info h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+.member-info p {
+  margin: 0.2rem 0;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.pagination .btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.8rem;
+  margin: 0 0.25rem;
+}
+
+.page-info {
+  margin: 0 0.5rem;
+  font-size: 0.8rem;
+  color: #666;
+}

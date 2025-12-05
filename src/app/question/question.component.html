@@ -1,0 +1,123 @@
+<app-chatbot-bubble></app-chatbot-bubble>
+  <app-notification-popup></app-notification-popup>
+
+<div class="container-fluid p-0">
+  <app-navbar (sidebarToggled)="onSidebarToggled($event)"></app-navbar>
+  <div class="d-flex">
+    <app-sidebar [sidebarCollapsed]="sidebarCollapsed"></app-sidebar>
+    <!-- Main Content Area -->
+    <div class="flex-grow-1 main-content" [ngClass]="{'expanded': !sidebarCollapsed}">
+      <!-- Ask a Question Section -->
+      <section class="container mt-4">
+        <h1 class="mb-4">Ask a public question</h1>
+
+        <div class="row">
+          <div class="col-md-8">
+            <div class="card p-4">
+              <form #questionForm="ngForm" (ngSubmit)="questionForm.valid && postQuestion(questionForm)">
+                <!-- Question Title -->
+                <div class="mb-3">
+                  <label for="questionTitle" class="form-label">Question Title</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="questionTitle"
+                    name="title"
+                    [(ngModel)]="title"
+                    required
+                    placeholder="Be specific and imagine you're asking a question to another person e.g. Is there an R function for finding the index of an element in a vector?"
+                  >
+                  <div *ngIf="questionForm.controls['title']?.invalid && (questionForm.controls['title']?.dirty || questionForm.controls['title']?.touched)" class="text-danger">
+                    <small *ngIf="questionForm.controls['title']?.errors?.['required']">Question title is required.</small>
+                  </div>
+                </div>
+
+                <!-- Question Details -->
+                <div class="mb-3 position-relative">
+                  <label for="questionDetails" class="form-label">Details</label>
+                  <textarea
+                    id="questionDetails"
+                    name="content"
+                    [(ngModel)]="content"
+                    (ngModelChange)="onContentChange($event)"
+                    class="form-control"
+                    [ngClass]="{'border-success': isContentRelevant && !isValidating, 'border-danger': !isContentRelevant && !isValidating}"
+                    rows="5"
+                    placeholder="Include all the information someone would need to answer your question"
+                    required
+                  ></textarea>
+                  <div *ngIf="isValidating" class="position-absolute top-0 end-0 p-2">
+                    <span class="spinner-border spinner-border-sm text-primary" role="status" aria-hidden="true"></span>
+                  </div>
+                  <div *ngIf="questionForm.controls['content']?.invalid && (questionForm.controls['content']?.dirty || questionForm.controls['content']?.touched)" class="text-danger">
+                    <small *ngIf="questionForm.controls['content']?.errors?.['required']">Question content is required.</small>
+                  </div>
+                  <div *ngIf="!isContentRelevant && validationError && !isValidating" class="text-danger">
+                    <small>{{ validationError }}</small>
+                  </div>
+                </div>
+
+                <!-- Inappropriate Content Feedback -->
+                <div *ngIf="lastFeedbackMessage" class="mb-3 text-danger">
+                  <small>{{ lastFeedbackMessage }}</small>
+                </div>
+
+                <!-- Privacy Policy Checkbox -->
+                <div class="form-check mb-3">
+                  <input type="checkbox" class="form-check-input" id="privacyPolicy" name="privacyPolicy" ngModel required>
+                  <label class="form-check-label" for="privacyPolicy">By asking your question, you agree to the Privacy Policy.</label>
+                  <div *ngIf="questionForm.controls['privacyPolicy']?.invalid && (questionForm.controls['privacyPolicy']?.dirty || questionForm.controls['privacyPolicy']?.touched)" class="text-danger">
+                    <small>You must agree to the Privacy Policy.</small>
+                  </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn btn-primary" [disabled]="questionForm.invalid || !isContentRelevant || isPosting">
+                  <span *ngIf="isPosting" class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+                  Publish your question
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Sidebar with Tips -->
+          <div class="col-md-4">
+            <div class="card mb-4">
+              <div class="card-body">
+                <h2>Step 1: Draft your question</h2>
+                <p>The community is here to help you with specific coding, algorithm, or language problems. Avoid asking opinion-based questions.</p>
+                <button class="btn btn-outline-primary w-100 mb-2" data-bs-toggle="collapse" data-bs-target="#summarize">Summarize the problem</button>
+                <div id="summarize" class="collapse">
+                  <ul class="list-group list-group-flush">
+                    <li class="list-group-item">Summarize about your goal</li>
+                    <li class="list-group-item">Describe expected and actual results</li>
+                    <li class="list-group-item">Include any error messages</li>
+                  </ul>
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Success Modal -->
+      <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="successModalLabel">Success</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+              Your question has been posted successfully! You will be redirected to the community page shortly.
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

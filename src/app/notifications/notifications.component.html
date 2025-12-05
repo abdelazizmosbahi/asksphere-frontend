@@ -1,0 +1,47 @@
+<div class="container-fluid p-0">
+  <app-chatbot-bubble></app-chatbot-bubble>
+    <app-notification-popup></app-notification-popup>
+
+  <div *ngIf="loading" class="text-center py-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="text-muted">Loading notifications...</p>
+  </div>
+  <div *ngIf="!loading">
+    <app-navbar (sidebarToggled)="onSidebarToggled($event)"></app-navbar>
+    <div class="d-flex">
+      <app-sidebar [sidebarCollapsed]="sidebarCollapsed"></app-sidebar>
+      <div class="flex-grow-1 main-content" [ngClass]="{'expanded': !sidebarCollapsed}">
+        <div class="container main-content">
+          <div class="row">
+            <div class="col-md-8">
+              <div class="notifications-section">
+                <h3>Notifications</h3>
+                <hr>
+                <div *ngIf="notifications.length === 0" class="text-muted text-center">
+                  No notifications yet.
+                </div>
+                <div *ngFor="let notification of displayedNotifications" class="notification mb-3 p-3 border rounded" [ngClass]="{'bg-light': notification.isRead}">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <div [ngClass]="{'clickable': notification.type === 'answer' || notification.type === 'vote'}" (click)="notification.type === 'answer' || notification.type === 'vote' ? onNotificationClick(notification) : null">
+                      <p [ngClass]="{'fw-bold': !notification.isRead}" class="notification-message">{{ notification.message }}</p>
+                      <small class="notification-time text-muted">{{ notification.createdAt }}</small>
+                    </div>
+                    <span *ngIf="!notification.isRead" class="badge bg-primary">New</span>
+                  </div>
+                </div>
+                <div *ngIf="notifications.length > 5" class="text-center">
+                  <button *ngIf="currentIndex > 0" class="btn btn-secondary me-2" (click)="showLess()">
+                    <i class="bi bi-arrow-up"></i> Back
+                  </button>
+                  <button *ngIf="displayedNotifications.length < notifications.length" class="btn btn-primary" (click)="showMore()">
+                    Show More <i class="bi bi-arrow-down"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+      </div>
+    </div>
+  </div>
+</div>

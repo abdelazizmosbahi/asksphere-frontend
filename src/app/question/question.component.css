@@ -1,0 +1,120 @@
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f8f9fa;
+}
+
+.card {
+  border: 1px solid #e5e5e5;
+  border-radius: 5px;
+}
+
+.form-label {
+  font-weight: bold;
+}
+
+.border-success {
+  border-color: #28a745 !important;
+  border-width: 2px !important;
+}
+
+.border-danger {
+  border-color: #dc3545 !important;
+  border-width: 2px !important;
+}
+
+.modal-content {
+  border-radius: 10px;
+}
+
+.modal-header {
+  background-color: #007bff;
+  color: white;
+}
+
+footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: #adb5bd;
+}
+
+/* Main content adjustments */
+.main-content {
+  margin-left: 0;
+  transition: margin-left 0.3s ease;
+  width: 100%;
+}
+
+.main-content.expanded {
+  margin-left: 250px;
+  width: calc(100% - 250px);
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+  .main-content.expanded {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+  }
+}
+
+/* Add to home.component.css */
+body.dark-mode .question-item:hover {
+  background-color: #2d2d2d;
+}
+
+body.dark-mode .stats {
+  color: #e0e0e0;
+}
+
+body.dark-mode .text-primary {
+  color: #4dabf7 !important;
+}
+
+/* Ask Question Page Dark Mode */
+:host-context(body.dark-mode) .ask-question-container {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+
+:host-context(body.dark-mode) .question-form {
+  background-color: #252525;
+  border: 1px solid #444;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+}
+
+:host-context(body.dark-mode) .guidelines-box {
+  background-color: #252525;
+  border: 1px solid #444;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+:host-context(body.dark-mode) .guideline-item {
+  color: #b0b0b0;
+}
+
+/* Feedback message styling */
+.feedback-message {
+  font-size: 0.9rem;
+  padding: 0.5rem;
+  border-radius: 3px;
+  background-color: #f8d7da;
+  border: 1px solid #dc3545;
+}
+
+/* Custom Toastr styling for dark mode */
+:host-context(body.dark-mode) .ngx-toastr {
+  background-color: #1e1e1e !important;
+  color: #e0e0e0 !important;
+  border: 2px solid #dc3545 !important;
+}
+
+/* Update placeholder color in dark mode */
+:host-context(body.dark-mode) .form-control::placeholder {
+  color: #ffffff;
+}

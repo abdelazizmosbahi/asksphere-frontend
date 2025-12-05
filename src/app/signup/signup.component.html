@@ -1,0 +1,145 @@
+<!-- Add these in index.html or component head -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+<div class="container-fluid min-vh-100 p-0">
+  <!-- Header -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" [routerLink]="['/']" style="color: #007bff;">
+        <i class="bi bi-chat-left-text"></i> AskSphere
+      </a>
+      <div class="navbar-nav ms-auto">
+        <button class="btn btn-outline-primary me-2" [routerLink]="['/login']">
+          <i class="bi bi-box-arrow-in-left"></i> Login
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="row min-vh-100">
+    <!-- Left Illustration -->
+    <div class="col-md-6 bg-light d-flex align-items-center justify-content-center p-5">
+      <img src="https://i.ibb.co/Q7bbzXLW/undraw-remotely.png" alt="Signup Illustration" class="img-fluid" style="max-width: 100%;">
+    </div>
+
+    <!-- Right Signup Form -->
+    <div class="col-md-6 d-flex align-items-center justify-content-center bg-white p-5">
+      <div class="w-100" style="max-width: 400px;">
+        <h2 class="text-center mb-3 fw-bold" style="color: #1e3a8a;">Join the AskSphere Community</h2>
+        <form (ngSubmit)="onSignup()" [formGroup]="signupForm" id="signupForm">
+          <div class="mb-3">
+            <label for="username" class="form-label fw-semibold">Username</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person-fill"></i></span>
+              <input 
+                type="text" 
+                class="form-control" 
+                id="username" 
+                formControlName="username" 
+                placeholder="Enter username"
+                [ngClass]="{'is-invalid': signupForm.controls['username'].touched && (signupForm.controls['username'].invalid || serverErrors['username'])}">
+              <div *ngIf="signupForm.controls['username'].touched && signupForm.controls['username'].errors" class="invalid-feedback">
+                <div *ngIf="signupForm.controls['username'].errors['required']">Username is required.</div>
+              </div>
+              <div *ngIf="serverErrors['username']" class="invalid-feedback d-block">
+                {{ serverErrors['username'] }}
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label fw-semibold">Email</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+              <input 
+                type="email" 
+                class="form-control" 
+                id="email" 
+                formControlName="email" 
+                placeholder="Enter email"
+                [ngClass]="{'is-invalid': signupForm.controls['email'].touched && (signupForm.controls['email'].invalid || serverErrors['email'])}">
+              <div *ngIf="signupForm.controls['email'].touched && signupForm.controls['email'].errors" class="invalid-feedback">
+                <div *ngIf="signupForm.controls['email'].errors['required']">Email is required.</div>
+                <div *ngIf="signupForm.controls['email'].errors['email']">Please enter a valid email address.</div>
+              </div>
+              <div *ngIf="serverErrors['email']" class="invalid-feedback d-block">
+                {{ serverErrors['email'] }}
+              </div>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label fw-semibold">Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+              <input 
+                [type]="showPassword ? 'text' : 'password'" 
+                class="form-control" 
+                id="password" 
+                formControlName="password" 
+                placeholder="Password"
+                [ngClass]="{'is-invalid': signupForm.controls['password'].touched && signupForm.controls['password'].invalid}">
+              <button 
+                type="button" 
+                class="btn btn-outline-secondary" 
+                (click)="togglePassword()">
+                <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'"></i>
+              </button>
+            </div>
+            <div *ngIf="signupForm.controls['password'].touched && signupForm.controls['password'].errors" class="invalid-feedback">
+              <div *ngIf="signupForm.controls['password'].errors['required']">Password is required.</div>
+              <div *ngIf="signupForm.controls['password'].errors['minlength'] || signupForm.controls['password'].errors['pattern']">
+                Password must be at least 8 characters long and include at least 1 letter and 1 number.
+              </div>
+            </div>
+            <small class="text-muted">Passwords must contain at least eight characters, including at least 1 letter and 1 number.</small>
+          </div>
+          <button 
+            type="submit" 
+            class="btn btn-primary w-100 py-2 fw-semibold animate__button" 
+            [disabled]="signupForm.invalid || loading || serverErrors['username'] || serverErrors['email']"
+            style="background-color: #007bff; border: none;">
+            <span *ngIf="loading" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+            Sign up <i class="bi bi-arrow-right"></i>
+          </button>
+          <p class="text-danger text-center mt-3 animate__error" *ngIf="error">{{ error }}</p>
+          <p class="text-success text-center mt-3" *ngIf="successMessage">{{ successMessage }}</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .card { border: none; border-radius: 15px; background: #ffffff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3); }
+  .input-group .btn-outline-secondary { border-left: 0; }
+  small { display: block; margin-top: 5px; }
+  .btn-outline-primary {
+    color: #007bff;
+    border-color: #007bff;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-weight: 500;
+  }
+  .btn-outline-primary:hover {
+    background-color: #007bff;
+    color: #fff;
+    border-color: #007bff;
+  }
+  .btn-primary {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 5px 15px;
+    font-weight: 500;
+  }
+  .btn-primary:hover {
+    background-color: #0056b3;
+    color: #fff;
+  }
+  .btn i {
+    margin-right: 5px;
+  }
+</style>
